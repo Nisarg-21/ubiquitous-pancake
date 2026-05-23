@@ -1,0 +1,233 @@
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 760px) {
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+}
+
+.stat {
+  background: var(--surface);
+  padding: 18px 20px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.stat-val {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.stat-val.pending { color: var(--pending); }
+.stat-val.accepted { color: var(--accepted); }
+.stat-val.rejected { color: var(--rejected); }
+
+.admin-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-row-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.admin-row-wrap:hover {
+  border-color: var(--border-2);
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 4px auto 1fr auto auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px 14px 0;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.admin-row:hover {
+  background: oklch(0.985 0.005 85);
+}
+
+.cap-bar {
+  width: 4px;
+  height: 36px;
+  border-radius: 0 4px 4px 0;
+  background: var(--cap-low);
+}
+
+.admin-row.cap-mid .cap-bar { background: var(--cap-mid); }
+.admin-row.cap-high .cap-bar { background: var(--cap-high); }
+
+.admin-row .code {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.admin-row .title-block .title {
+  font-size: 14.5px;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.admin-row .title-block .sub {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.admin-row .sub .dot { color: var(--faint); }
+
+.seats-info {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.pending-badge {
+  font-size: 11px;
+  background: var(--pending-bg);
+  color: var(--pending);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid oklch(0.88 0.04 80);
+  white-space: nowrap;
+}
+
+.pending-badge.zero {
+  background: var(--surface-2);
+  color: var(--faint);
+  border-color: var(--border);
+}
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  font-size: 13px;
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.icon-btn.danger:hover {
+  color: var(--rejected);
+  border-color: oklch(0.85 0.04 30);
+  background: var(--rejected-bg);
+}
+
+.admin-expand {
+  border-top: 1px solid var(--border);
+  background: oklch(0.985 0.005 85);
+  padding: 20px;
+  animation: pageIn 0.2s ease-out;
+}
+
+.expand-desc {
+  margin-bottom: 24px;
+}
+
+.expand-desc .meta-label,
+.expand-regs .meta-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.expand-desc p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.expand-regs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.status-filter {
+  border: 1px solid var(--border-2);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.regs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.regs-table th {
+  text-align: left;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.regs-table td {
+  padding: 12px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.regs-table tr:last-child td {
+  border-bottom: none;
+}
+
+.regs-table .btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  margin-right: 4px;
+}

@@ -1,0 +1,262 @@
+.page-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 28px 80px;
+  flex: 1;
+  width: 100%;
+}
+
+.welcome {
+  margin-bottom: 36px;
+}
+
+.welcome .greeting {
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.welcome h1 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.welcome h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.welcome p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 560px;
+}
+
+.section {
+  margin-bottom: 44px;
+}
+
+.section-head {
+  .section-head .btn.ghost.sm {
+  text-decoration: none;
+ }
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.section-head a {
+  text-decoration: none;
+}
+.section-head h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.count {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* My Registrations groups */
+.reg-group {
+  margin-bottom: 20px;
+}
+
+.reg-group-label {
+  margin-bottom: 10px;
+}
+
+.reg-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .reg-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .reg-cards { grid-template-columns: 1fr; }
+}
+
+.reg-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.reg-card:hover {
+  border-color: var(--border-2);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.reg-card .code {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.02em;
+}
+
+.reg-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  flex: 1;
+}
+
+/* Available Courses cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 980px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-2);
+}
+
+.card-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-code {
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.card-branch {
+  font-size: 11px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.02em;
+}
+
+.card-title {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.card-meta {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.card-meta .row-item {
+  display: flex;
+  gap: 8px;
+}
+
+.card-meta .row-item .label {
+  color: var(--muted);
+  min-width: 80px;
+}
+
+.card-foot {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.seats-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.seats-text {
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.seats-track {
+  height: 3px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.seats-fill {
+  height: 100%;
+  background: var(--accepted);
+  border-radius: 999px;
+  transition: width 0.4s;
+}
+
+.seats-fill.warn {
+  background: var(--pending);
+}
+
+.seats-fill.full {
+  background: var(--rejected);
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  font-size: 14px;
+}
